@@ -1,0 +1,4 @@
+// Intentionally never cache authenticated API responses, tokens, signed URLs or private pages.
+self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.mode==='navigate'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(fetch(e.request).catch(()=>new Response('<html lang="es"><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><body style="font:18px system-ui;padding:32px;background:#f8f7f3;color:#26352b"><h1>DAY75</h1><p>Estás sin conexión. Vuelve a abrir la aplicación cuando tengas internet.</p><button onclick="location.reload()">Reintentar</button></body></html>',{headers:{'Content-Type':'text/html; charset=utf-8'}})))});
